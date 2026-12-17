@@ -135,6 +135,21 @@
       transform: translateY(-50%) rotate(-12deg);
       pointer-events: none;
     }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Mask sensitive key inputs visually without triggering browser password manager prompts */
+    .masked-key-input {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
   </style>
 
   <script type="text/javascript">
@@ -143,7 +158,7 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zhznoy3ne1");
-</script>
+  </script>
 
 </head>
 
@@ -154,9 +169,7 @@
     <div class="border-b border-ink-200/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center hover:opacity-85 transition" title="FegoName">
-          <img src="media/logo/fegoname.png"
-            alt="FegoName Logo"
-            class="h-8" />
+          <img src="media/logo/fegoname.png" alt="FegoName Logo" class="h-8" />
         </a>
 
         <div class="flex items-center gap-2.5 sm:gap-3">
@@ -252,69 +265,72 @@
 
   </main>
 
- 
   <!-- Footer with Links -->
-   <footer class="border-t border-ink-200 bg-white py-6 mt-12 sm:mt-16">
+  <footer class="border-t border-ink-200 bg-white py-6 mt-12 sm:mt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-500">
       <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
         <a href="terms.html" class="hover:text-ink-900 transition">Terms</a>
         <a href="privacy.html" class="hover:text-ink-900 transition">Privacy</a>
         <a href="cookies.html" class="hover:text-ink-900 transition">Cookies</a>
         <a href="contact.html" class="hover:text-ink-900 transition">Contact</a>
-        <a href="lifetime-deal.html" class="text-teal-600 font-bold hover:text-teal-700 transition">Lifetime Deal</a>
       </div>
       <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
-    
         <span>FegoName © 2026. All rights reserved.</span>
       </div>
     </div>
   </footer>
 
-  <!-- UPGRADE MODAL -->
+  <!-- UPGRADE MODAL (1-MONTH & ANNUAL PLANS) -->
   <div id="upgradeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 modal-backdrop">
     <div
       class="bg-white border border-ink-200/90 rounded-3xl max-w-xl w-full shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden">
       <div
-        class="sticky top-0 z-20 bg-white px-6 sm:px-9 pt-6 sm:pt-8 pb-5 border-b border-ink-100/80">
-        <div class="flex items-start justify-between">
-          <div class="pr-6">
-            <h3 id="upgradeModalTitle" class="text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
-              Unlock Fego<span class="text-teal-600">Name</span>
-            </h3>
-            <p id="upgradeModalSubtitle" class="text-xs sm:text-sm text-ink-600 mt-1 leading-relaxed">
-              Full unlimited access for freelancers & agencies providing naming services to clients.
-            </p>
-          </div>
-          <button type="button" onclick="closeModal('upgradeModal')"
-            class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
-            ✕
-          </button>
-        </div>
-
-        <!-- 2-Column Plan Dates Strip (Pro Only) -->
-        <div id="proPlanDatesBox" class="hidden mt-4 grid grid-cols-2 divide-x divide-ink-200/80 rounded-xl border border-ink-200/90 bg-canvas px-4 py-2.5">
-          <div class="pr-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Plan Start</div>
-            <div id="planStartValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
-          </div>
-          <div class="pl-4">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Plan Expiry</div>
-            <div id="planExpiryValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
-          </div>
-        </div>
+        class="sticky top-0 z-20 bg-white px-6 sm:px-9 pt-6 sm:pt-7 pb-4 border-b border-ink-100/80 flex items-center justify-between gap-4">
+        <h3 id="upgradeModalTitle" class="text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+          Unlock Fego<span class="text-teal-600">Name</span>
+        </h3>
+        <button type="button" onclick="closeModal('upgradeModal')"
+          class="text-ink-400 hover:text-ink-700 transition text-lg font-mono leading-none shrink-0 p-1">
+          ✕
+        </button>
       </div>
 
-      <div class="px-6 sm:px-9 py-6 overflow-y-auto space-y-6">
-        <!-- License Input Section -->
+      <div class="px-6 sm:px-9 py-6 overflow-y-auto no-scrollbar space-y-6">
         <div class="space-y-3">
+          <!-- Top Limit / Expiration Notice Pill (Light Red) -->
+          <div id="upgradeModalNotice"
+            class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
+          </div>
+
+          <p id="upgradeModalSubtitle" class="text-sm sm:text-base font-semibold text-ink-700 leading-relaxed">
+            Full unlimited access for freelancers & agencies providing naming services to clients.
+          </p>
+
+          <!-- 2-Column Plan Dates Strip (Active Pro Only) -->
+          <div id="proPlanDatesBox" class="hidden grid grid-cols-2 divide-x divide-ink-200/80 rounded-xl border border-ink-200/90 bg-canvas px-4 py-2.5">
+            <div class="pr-3">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Plan Start</div>
+              <div id="planStartValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
+            </div>
+            <div class="pl-4">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Plan Expiry</div>
+              <div id="planExpiryValue" class="mt-0.5 text-xs sm:text-sm font-bold text-ink-950">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- License Input Section -->
+        <div class="space-y-2.5">
           <label for="licenseInput" class="block text-xs font-semibold uppercase tracking-wider text-ink-700">
             Already have a license code?
           </label>
 
           <div class="flex gap-2.5 items-center">
             <div class="relative flex-grow flex items-center">
-              <input type="password" id="licenseInput" placeholder="Paste your license key"
-                class="w-full bg-canvas border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-teal-600 focus:bg-white transition font-mono shadow-2xs">
+              <input type="text" id="licenseInput" name="fego_access_code" placeholder="Paste your license key"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+                class="masked-key-input w-full bg-canvas border border-ink-200 rounded-xl pl-4 pr-11 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-teal-600 focus:bg-white transition font-mono shadow-2xs">
               <button type="button" id="toggleLicenseBtn" onclick="toggleLicenseVisibility()"
                 class="absolute right-3.5 p-1 text-ink-400 hover:text-ink-700 transition flex items-center justify-center"
                 title="Show/Hide License Key">
@@ -339,25 +355,26 @@
         </div>
 
         <!-- Centered Divider -->
-        <div class="relative flex items-center justify-center my-6">
-          <div class="border-t border-ink-200/80 w-full"></div>
-          <span class="absolute bg-white px-3 text-xs text-ink-400 font-semibold uppercase tracking-wider text-center">
+        <div class="relative flex items-center justify-center my-4">
+          <div class="border-t border-ink-200/80 flex-grow"></div>
+          <span class="px-3.5 text-[11px] text-ink-500 font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
             Get License Code
           </span>
+          <div class="border-t border-ink-200/80 flex-grow"></div>
         </div>
 
         <!-- 2-Column Responsive Plans Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-          
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
+
           <!-- 1-Month Plan Card -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border border-ink-200 bg-white hover:border-teal-300 transition flex flex-col justify-between text-center gap-6 shadow-2xs">
+            class="p-6 rounded-2xl border border-ink-200 bg-white hover:border-teal-300 transition flex flex-col justify-between text-center gap-6 shadow-2xs">
             <div class="space-y-3">
               <div class="space-y-1.5">
                 <h4 class="text-lg font-bold text-ink-950">1-Month Plan</h4>
                 <p class="text-xs sm:text-sm text-ink-500 font-medium">30 days full access</p>
               </div>
-              
+
               <div class="pt-3 space-y-2">
                 <div class="text-3xl font-extrabold text-ink-950 font-mono tracking-tight">$19</div>
                 <div class="text-xs sm:text-sm text-ink-500 font-medium">One-time payment · No auto-renewal</div>
@@ -373,7 +390,7 @@
 
           <!-- Annual Plan Card -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border-2 border-teal-600/90 bg-teal-50/30 hover:bg-teal-50/50 transition flex flex-col justify-between text-center gap-6 shadow-xs relative">
+            class="p-6 rounded-2xl border-2 border-teal-600/90 bg-teal-50/30 hover:bg-teal-50/50 transition flex flex-col justify-between text-center gap-6 shadow-xs relative">
             <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-2xs">
               Save 57%
             </span>
@@ -383,7 +400,7 @@
                 <h4 class="text-lg font-bold text-ink-950">Annual Plan</h4>
                 <p class="text-xs sm:text-sm text-teal-800 font-medium">365 days full access</p>
               </div>
-              
+
               <div class="pt-3 space-y-2">
                 <div class="flex items-center justify-center gap-3">
                   <span class="tilted-strike text-2xl font-extrabold text-ink-400 font-mono tracking-tight">$228</span>
@@ -434,8 +451,10 @@
             <label for="groqKeyInput" class="block text-xs font-bold uppercase tracking-wider text-ink-900 mb-2">
               Your Groq API Key
             </label>
-            <input type="password" id="groqKeyInput" placeholder="gsk_..."
-              class="w-full bg-canvas border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-teal-600 font-mono shadow-2xs">
+            <input type="text" id="groqKeyInput" name="fego_groq_token" placeholder="gsk_..."
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+              class="masked-key-input w-full bg-canvas border border-ink-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-ink-950 focus:outline-none focus:border-teal-600 font-mono shadow-2xs">
           </div>
 
           <div class="flex items-center justify-between pt-1">
@@ -493,28 +512,26 @@
       'online', 'site', 'tech'
     ];
 
-    const MIN_REQUIRED_NAMES = 5;
-    const MAX_TARGET_NAMES = 10;
+    const MAX_FREE_NAMES = 3;
+    const MAX_PRO_NAMES = 5;
+    const MAX_SEARCH_LOOPS = 10;
     const MIN_WORD_COUNT = 8;
-    const MAX_FREE_SEARCHES_TOTAL = 3;
+    const MAX_FREE_SEARCHES_TOTAL = 1;
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-    // Local Storage Keys
-    const LS_PRO = "fegoname_pro_active";
+    // Clean Biztarting-aligned Local Storage Keys
     const LS_LICENSE = "fegoname_license_key";
-    const LS_LICENSE_TYPE = "fegoname_license_type";       // "gumroad" | "lifetimedeal"
-    const LS_LICENSE_PLAN = "fegoname_license_plan";       // "lifetime" | "annual" | "monthly"
-    const LS_LICENSE_STATUS = "fegoname_license_status";     // "active" | "invalid"
-    const LS_LICENSE_TIMESTAMP = "fegoname_license_timestamp"; // epoch ms
-    const LS_LICENSE_STARTED_AT = "fegoname_license_started_at"; // ISO string from Gumroad
-    const LS_LICENSE_DURATION_DAYS = "fegoname_license_duration_days"; // "30" | "365" | ""
-    const LS_LIMIT_LOCKED = "fegoname_limit_locked_until";    // epoch ms (24h lock for 0 free quota)
+    const LS_LICENSE_STARTED_AT = "fegoname_license_started_at";
+    const LS_LICENSE_DURATION_DAYS = "fegoname_license_duration_days"; // "30" | "365"
+    const LS_LIMIT_LOCKED = "fegoname_limit_locked_until";
     const LS_PACKED_KEY = "fegoname_encoded_groq";
     const LS_SEEN_HIGHLIGHT = "fegoname_seen_highlight_anim";
     const LS_SEEN_EXAMPLE_BRAND = "fegoname_seen_example_brand";
     const LS_SEEN_EXAMPLE_PRODUCT = "fegoname_seen_example_product";
 
+    let isPassActive = false;
     let activeModalId = null;
-    let cachedQuotaRemaining = 3;
+    let cachedQuotaRemaining = 1;
     let turnCounter = 0;
     let cachedDeviceId = null;
 
@@ -524,6 +541,7 @@
     const threadContainer = document.getElementById('threadContainer');
     const upgradeModal = document.getElementById('upgradeModal');
     const upgradeModalTitle = document.getElementById('upgradeModalTitle');
+    const upgradeModalNotice = document.getElementById('upgradeModalNotice');
     const upgradeModalSubtitle = document.getElementById('upgradeModalSubtitle');
     const proPlanDatesBox = document.getElementById('proPlanDatesBox');
     const planStartValue = document.getElementById('planStartValue');
@@ -546,23 +564,14 @@
     const topErrorAlert = document.getElementById('topErrorAlert');
     const topErrorMessage = document.getElementById('topErrorMessage');
 
-    function isLifetimePrefix(keyUpper) {
-      return (
-        keyUpper.startsWith("FGNM-") ||
-        keyUpper.startsWith("FEGO-") ||
-        keyUpper.startsWith("SCROLL-")
-      );
-    }
-
-    function resolvePlanLabel(planRaw, typeRaw, durationDays = null) {
-      if (durationDays === 30) return "monthly";
-      if (durationDays === 365) return "annual";
-      const p = (planRaw || "").toLowerCase();
-      if (p.includes("30") || p.includes("month")) return "monthly";
-      if (p.includes("365") || p.includes("annual") || p.includes("year")) return "annual";
-      if (p.includes("life") || typeRaw === "lifetimedeal") return "lifetime";
-      return "lifetime";
-    }
+    // Clean up legacy localStorage keys from older builds
+    try {
+      localStorage.removeItem("fegoname_pro_active");
+      localStorage.removeItem("fegoname_license_type");
+      localStorage.removeItem("fegoname_license_plan");
+      localStorage.removeItem("fegoname_license_status");
+      localStorage.removeItem("fegoname_license_timestamp");
+    } catch (e) {}
 
     function formatShortDate(ms) {
       return new Date(ms).toLocaleDateString("en-US", {
@@ -572,80 +581,98 @@
       });
     }
 
-    function getPlanScheduleInfo() {
-      const planKind = localStorage.getItem(LS_LICENSE_PLAN) || "lifetime";
-      const startedAt = localStorage.getItem(LS_LICENSE_STARTED_AT) || "";
-      const durationDays = parseInt(
-        localStorage.getItem(LS_LICENSE_DURATION_DAYS) ||
-          (planKind === "monthly" ? "30" : planKind === "annual" ? "365" : "0"),
-        10
-      );
+    function getPassScheduleInfo() {
+      const licenseKey = (localStorage.getItem(LS_LICENSE) || "").trim();
+      const startedAt = (localStorage.getItem(LS_LICENSE_STARTED_AT) || "").trim();
+      const durationDays = parseInt(localStorage.getItem(LS_LICENSE_DURATION_DAYS) || "0", 10);
 
-      if (!startedAt || !durationDays || Number.isNaN(durationDays)) {
-        return { planKind, isExpired: false, startLabel: null, expiryLabel: null };
+      if (!licenseKey || !startedAt) {
+        return { hasLicense: Boolean(licenseKey), isActive: false, isExpired: false, planKind: "monthly", startLabel: null, expiryLabel: null };
       }
 
       const startMs = Date.parse(startedAt);
       if (Number.isNaN(startMs)) {
-        return { planKind, isExpired: false, startLabel: null, expiryLabel: null };
+        return { hasLicense: true, isActive: false, isExpired: false, planKind: "monthly", startLabel: null, expiryLabel: null };
       }
 
-      const expiryMs = startMs + durationDays * 24 * 60 * 60 * 1000;
+      // If no durationDays (e.g., legacy lifetime Gumroad plan), treat as active with no expiry
+      if (!durationDays || Number.isNaN(durationDays)) {
+        return {
+          hasLicense: true,
+          isActive: true,
+          isExpired: false,
+          planKind: "lifetime",
+          startLabel: formatShortDate(startMs),
+          expiryLabel: "Never (Lifetime)",
+        };
+      }
+
+      const expiryMs = startMs + durationDays * ONE_DAY_MS;
+      const isExpired = Date.now() > expiryMs;
+      const planKind = durationDays >= 365 ? "annual" : "monthly";
+
       return {
+        hasLicense: true,
+        isActive: !isExpired,
+        isExpired,
         planKind,
-        isExpired: Date.now() > expiryMs,
         startLabel: formatShortDate(startMs),
         expiryLabel: formatShortDate(expiryMs),
       };
+    }
+
+    function getExpiredLicenseMessage(expiryLabel) {
+      return `Your license code expired on ${expiryLabel}. Please get a new plan to continue.`;
     }
 
     function syncActivateButtonState() {
       if (!licenseInput || !activateLicenseBtn) return;
       const currentVal = licenseInput.value.trim();
       const savedLicense = (localStorage.getItem(LS_LICENSE) || "").trim();
-      const isPro = localStorage.getItem(LS_PRO) === "true";
-      const isActive = localStorage.getItem(LS_LICENSE_STATUS) === "active";
 
       if (!currentVal) {
         activateLicenseBtn.disabled = true;
         return;
       }
 
-      if (isPro && isActive && currentVal === savedLicense) {
+      if (isPassActive && currentVal === savedLicense) {
         activateLicenseBtn.disabled = true;
-      } else {
-        activateLicenseBtn.disabled = false;
+        return;
       }
+
+      activateLicenseBtn.disabled = false;
     }
 
-    function updateUpgradeModalHeader(customMessage = null) {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
+    function updateUpgradeModalHeader(noticeMessage = null) {
+      if (upgradeModalNotice) {
+        if (noticeMessage) {
+          upgradeModalNotice.textContent = noticeMessage;
+          upgradeModalNotice.classList.remove("hidden");
+        } else {
+          upgradeModalNotice.textContent = "";
+          upgradeModalNotice.classList.add("hidden");
+        }
+      }
 
-      if (isPro) {
+      if (isPassActive) {
         if (upgradeModalTitle) {
           upgradeModalTitle.innerHTML = `Fego<span class="text-teal-600">Name</span> PRO`;
         }
 
-        const { planKind, startLabel, expiryLabel } = getPlanScheduleInfo();
+        const { planKind, startLabel, expiryLabel } = getPassScheduleInfo();
         const planTitle =
           planKind === "monthly"
             ? "1-Month Pro"
             : planKind === "annual"
-              ? "1-Year Pro"
+              ? "Annual Pro"
               : "Lifetime Pro";
 
         if (upgradeModalSubtitle) {
-          upgradeModalSubtitle.textContent =
-            customMessage || `You have an active ${planTitle} plan.`;
+          upgradeModalSubtitle.textContent = `You have an active ${planTitle} plan.`;
         }
 
         if (proPlanDatesBox && planStartValue && planExpiryValue) {
-          if (planKind === "lifetime") {
-            const activatedTs = parseInt(localStorage.getItem(LS_LICENSE_TIMESTAMP) || "0", 10);
-            planStartValue.textContent = startLabel || (activatedTs > 0 ? formatShortDate(activatedTs) : "Active");
-            planExpiryValue.textContent = "Never (Lifetime)";
-            proPlanDatesBox.classList.remove("hidden");
-          } else if (startLabel && expiryLabel) {
+          if (startLabel && expiryLabel) {
             planStartValue.textContent = startLabel;
             planExpiryValue.textContent = expiryLabel;
             proPlanDatesBox.classList.remove("hidden");
@@ -659,7 +686,6 @@
         }
         if (upgradeModalSubtitle) {
           upgradeModalSubtitle.textContent =
-            customMessage ||
             "Full unlimited access for freelancers & agencies providing naming services to clients.";
         }
         if (proPlanDatesBox) {
@@ -677,7 +703,7 @@
       } else if (planKind === "annual") {
         topSuccessMessage.textContent = "Your FegoName Pro is activated for 1 Year (Annual Plan).";
       } else {
-        topSuccessMessage.textContent = "Your FegoName Pro is activated for Lifetime.";
+        topSuccessMessage.textContent = "Your FegoName Pro is activated.";
       }
 
       topSuccessAlert.classList.remove('hidden');
@@ -697,15 +723,16 @@
 
         if (urlKey && urlKey.trim().length > 4) {
           const cleanKey = urlKey.trim();
-          const keyUpper = cleanKey.toUpperCase();
-          const isLifetime = isLifetimePrefix(keyUpper) || activatedPlan === "lifetime";
-
-          localStorage.setItem(LS_PRO, "true");
+          const nowIso = new Date().toISOString();
           localStorage.setItem(LS_LICENSE, cleanKey);
-          localStorage.setItem(LS_LICENSE_TYPE, isLifetime ? "lifetimedeal" : "gumroad");
-          localStorage.setItem(LS_LICENSE_PLAN, activatedPlan || (isLifetime ? "lifetime" : "annual"));
-          localStorage.setItem(LS_LICENSE_STATUS, "active");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, Date.now().toString());
+          if (!localStorage.getItem(LS_LICENSE_STARTED_AT)) {
+            localStorage.setItem(LS_LICENSE_STARTED_AT, nowIso);
+          }
+          if (activatedPlan === "monthly") {
+            localStorage.setItem(LS_LICENSE_DURATION_DAYS, "30");
+          } else if (activatedPlan === "annual") {
+            localStorage.setItem(LS_LICENSE_DURATION_DAYS, "365");
+          }
           localStorage.removeItem(LS_LIMIT_LOCKED);
         }
 
@@ -795,6 +822,10 @@
     }
 
     async function consumeFreeQuotaInBackground(deviceId) {
+      cachedQuotaRemaining = 0;
+      localStorage.setItem(LS_LIMIT_LOCKED, (Date.now() + ONE_DAY_MS).toString());
+      updateAllQuotaPills();
+
       try {
         await fetch(`${BACKEND_URL}/api/consume-quota`, {
           method: "POST",
@@ -904,16 +935,19 @@
     }
 
     function updateAllQuotaPills() {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
       const pills = document.querySelectorAll('.freeTrialPill');
 
       pills.forEach(pill => {
-        if (isPro) {
+        if (isPassActive) {
           pill.textContent = "";
           pill.className = "freeTrialPill hidden";
         } else {
-          const statusStr = cachedQuotaRemaining > 0 ? `${cachedQuotaRemaining} free searches remaining` : `0 free searches left`;
-          const statusClass = cachedQuotaRemaining > 0 ? "freeTrialPill font-medium text-ink-600" : "freeTrialPill font-semibold text-rose-600";
+          const statusStr = cachedQuotaRemaining > 0
+            ? `${cachedQuotaRemaining} free search remaining`
+            : `0 free searches left`;
+          const statusClass = cachedQuotaRemaining > 0
+            ? "freeTrialPill font-medium text-ink-600"
+            : "freeTrialPill font-semibold text-rose-600";
           pill.textContent = statusStr;
           pill.className = statusClass;
           pill.classList.remove('hidden');
@@ -923,7 +957,7 @@
     }
 
     function applyProUI() {
-      localStorage.setItem(LS_PRO, "true");
+      isPassActive = true;
       openSettingsBtn.classList.remove("hidden");
       openSettingsBtn.classList.add("flex");
 
@@ -937,7 +971,7 @@
     }
 
     async function applyFreeUI(liveRemaining = null) {
-      localStorage.setItem(LS_PRO, "false");
+      isPassActive = false;
       openSettingsBtn.classList.add("hidden");
       openSettingsBtn.classList.remove("flex");
 
@@ -946,6 +980,7 @@
       openUpgradeBtn.classList.replace("hover:bg-teal-800", "hover:bg-black");
 
       updateUpgradeModalHeader();
+      syncLicenseInputUI();
 
       const now = Date.now();
       const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
@@ -972,15 +1007,15 @@
             }
           }
         } catch (e) {
-          remaining = 3;
+          remaining = MAX_FREE_SEARCHES_TOTAL;
         }
       }
 
-      if (remaining === null) remaining = 3;
+      if (remaining === null) remaining = MAX_FREE_SEARCHES_TOTAL;
       cachedQuotaRemaining = remaining;
 
       if (cachedQuotaRemaining <= 0) {
-        const lockExpiry = now + (24 * 60 * 60 * 1000);
+        const lockExpiry = now + ONE_DAY_MS;
         localStorage.setItem(LS_LIMIT_LOCKED, lockExpiry.toString());
       } else {
         localStorage.removeItem(LS_LIMIT_LOCKED);
@@ -989,94 +1024,20 @@
       updateAllQuotaPills();
     }
 
-    async function syncBackendQuota(liveRemaining = null) {
-      const savedLicense = localStorage.getItem(LS_LICENSE);
-      const savedType = localStorage.getItem(LS_LICENSE_TYPE);
-      const licenseStatus = localStorage.getItem(LS_LICENSE_STATUS);
-      const licenseTime = parseInt(localStorage.getItem(LS_LICENSE_TIMESTAMP) || "0", 10);
-      const now = Date.now();
+    async function syncLocalLicenseState(liveRemaining = null, openExpiredModal = false) {
+      const schedule = getPassScheduleInfo();
 
-      const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-
-      if (savedLicense) {
-        const schedule = getPlanScheduleInfo();
-        if (licenseStatus === "active" && schedule.isExpired) {
-          localStorage.setItem(LS_PRO, "false");
-          localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-          await applyFreeUI(liveRemaining);
-          updateUpgradeModalHeader(
-            `Your license code expired on ${schedule.expiryLabel}. Please enter a renewed license code.`
-          );
-          openModal('upgradeModal');
-          return;
-        }
-
-        const hasStartDate =
-          savedType === "lifetimedeal" ||
-          isLifetimePrefix(savedLicense.trim().toUpperCase()) ||
-          Boolean(localStorage.getItem(LS_LICENSE_STARTED_AT));
-
-        if (licenseStatus === "active" && hasStartDate && (now - licenseTime < ONE_DAY_MS)) {
-          applyProUI();
-          return;
-        }
-        if (licenseStatus === "invalid" && (now - licenseTime < THIRTY_DAYS_MS)) {
-          applyFreeUI(liveRemaining);
-          return;
-        }
-        if (licenseStatus === "active" && (!hasStartDate || now - licenseTime >= ONE_DAY_MS)) {
-          try {
-            const cleanKeyUpper = savedLicense.trim().toUpperCase();
-            const inferredType = savedType || (isLifetimePrefix(cleanKeyUpper) ? "lifetimedeal" : "gumroad");
-
-            const res = await fetch(`${BACKEND_URL}/api/verify-license`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ 
-                license_key: savedLicense,
-                license_type: inferredType
-              })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok && data.success) {
-              const activeType = data.license_type || inferredType;
-              const planKind = resolvePlanLabel(data.plan, activeType, data.duration_days);
-
-              localStorage.setItem(LS_LICENSE_STATUS, "active");
-              localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-              localStorage.setItem(LS_LICENSE_TYPE, activeType);
-              localStorage.setItem(LS_LICENSE_PLAN, planKind);
-              if (data.started_at) {
-                localStorage.setItem(LS_LICENSE_STARTED_AT, data.started_at);
-              }
-              if (data.duration_days) {
-                localStorage.setItem(LS_LICENSE_DURATION_DAYS, String(data.duration_days));
-              }
-              applyProUI();
-              return;
-            } else {
-              localStorage.setItem(LS_PRO, "false");
-              localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-              localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-              if (data.expired || data.isExpired) {
-                await applyFreeUI(liveRemaining);
-                updateUpgradeModalHeader(
-                  data.error || data.message || "Your license code has expired. Please enter a renewed license code."
-                );
-                openModal('upgradeModal');
-                return;
-              }
-            }
-          } catch (e) {
-            applyProUI();
-            return;
-          }
-        }
+      if (schedule.isActive) {
+        applyProUI();
+        return;
       }
 
-      applyFreeUI(liveRemaining);
+      await applyFreeUI(liveRemaining);
+
+      if (schedule.isExpired && openExpiredModal) {
+        updateUpgradeModalHeader(getExpiredLicenseMessage(schedule.expiryLabel));
+        openModal('upgradeModal');
+      }
     }
 
     async function checkDomainAvailability(domain) {
@@ -1109,6 +1070,116 @@
         statusMessage.textContent = "Halting search...";
       }
       showToast("Generation stopped");
+    };
+
+    function renderInlineUpgradeCard(turnId) {
+      const container = document.getElementById(`inlineUpgradeContainer-${turnId}`);
+      if (!container) return;
+
+      const schedule = getPassScheduleInfo();
+      const noticeText = schedule.isExpired
+        ? getExpiredLicenseMessage(schedule.expiryLabel)
+        : `You've got your ${MAX_FREE_NAMES} free unique names. Unlock Pro for unlimited more.`;
+
+      container.innerHTML = `
+        <div class="bg-white border border-ink-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="space-y-3 text-center">
+            <div class="inline-block px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-700">
+              ${noticeText}
+            </div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-ink-950 tracking-tight">
+              Unlock Fego<span class="text-teal-600">Name</span>
+            </h4>
+          </div>
+
+          <!-- License Input Section (Same as Modal) -->
+          <div class="space-y-2 pt-1">
+            <label for="inlineLicenseInput-${turnId}" class="block text-xs font-bold uppercase tracking-wider text-ink-700">
+              Already have a license code?
+            </label>
+            <div class="flex gap-2.5 items-center">
+              <input type="text" id="inlineLicenseInput-${turnId}" placeholder="Paste your license key"
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                class="masked-key-input flex-grow bg-canvas border border-ink-200 rounded-xl px-4 py-3 text-sm text-ink-950 placeholder-ink-400 focus:outline-none focus:border-teal-600 focus:bg-white transition font-mono">
+              <button type="button" onclick="verifyInlineLicense(${turnId})"
+                class="px-5 py-3 rounded-xl bg-ink-950 hover:bg-black text-white text-sm font-semibold transition active:scale-95 shrink-0 border border-ink-800">
+                Activate
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider (Same as Modal) -->
+          <div class="relative flex items-center justify-center">
+            <div class="border-t border-ink-200/80 flex-grow"></div>
+            <span class="px-3.5 text-[11px] text-ink-500 font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
+              Get License Code
+            </span>
+            <div class="border-t border-ink-200/80 flex-grow"></div>
+          </div>
+
+          <!-- 2-Column Plans Grid (Exact Modal Copy) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
+            <div class="p-6 rounded-2xl border border-ink-200 bg-white hover:border-teal-300 transition flex flex-col justify-between text-center gap-6 shadow-2xs">
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <h4 class="text-lg font-bold text-ink-950">1-Month Plan</h4>
+                  <p class="text-xs sm:text-sm text-ink-500 font-medium">30 days full access</p>
+                </div>
+                <div class="pt-3 space-y-2">
+                  <div class="text-3xl font-extrabold text-ink-950 font-mono tracking-tight">$19</div>
+                  <div class="text-xs sm:text-sm text-ink-500 font-medium">One-time payment · No auto-renewal</div>
+                </div>
+              </div>
+              <a href="https://fegoname.gumroad.com/l/30-day-plan" target="_blank" rel="noopener"
+                class="w-full py-3 px-4 rounded-xl bg-ink-950 hover:bg-black text-white text-xs sm:text-sm font-bold transition active:scale-95 shadow-xs flex items-center justify-center gap-1.5 border border-ink-800">
+                <span>Get Code</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <div class="p-6 rounded-2xl border-2 border-teal-600/90 bg-teal-50/30 hover:bg-teal-50/50 transition flex flex-col justify-between text-center gap-6 shadow-xs relative">
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-2xs">
+                Save 57%
+              </span>
+              <div class="space-y-3 pt-1">
+                <div class="space-y-1.5">
+                  <h4 class="text-lg font-bold text-ink-950">Annual Plan</h4>
+                  <p class="text-xs sm:text-sm text-teal-800 font-medium">365 days full access</p>
+                </div>
+                <div class="pt-3 space-y-2">
+                  <div class="flex items-center justify-center gap-3">
+                    <span class="tilted-strike text-2xl font-extrabold text-ink-400 font-mono tracking-tight">$228</span>
+                    <span class="text-3xl font-extrabold text-teal-800 font-mono tracking-tight">$99</span>
+                  </div>
+                  <div class="text-xs sm:text-sm text-teal-800 font-semibold">One-time payment ($8.25/mo) · No auto-renewal</div>
+                </div>
+              </div>
+              <a href="https://fegoname.gumroad.com/l/365-day-plan" target="_blank" rel="noopener"
+                class="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition active:scale-95 shadow-xs flex items-center justify-center gap-1.5">
+                <span>Get Code</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      container.classList.remove('hidden');
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    window.verifyInlineLicense = function (turnId) {
+      const inlineInput = document.getElementById(`inlineLicenseInput-${turnId}`);
+      const val = inlineInput ? inlineInput.value.trim() : "";
+      if (!val) {
+        openModal('upgradeModal');
+        return;
+      }
+      if (licenseInput) {
+        licenseInput.value = val;
+        syncActivateButtonState();
+      }
+      openModal('upgradeModal');
+      verifyLicense();
     };
 
     function appendNewSearchTurn() {
@@ -1167,7 +1238,7 @@
 
               <div class="mt-2.5 flex items-center justify-between text-xs">
                 <span id="wordCountLabel-${turnId}" class="text-ink-500 font-medium">0 words (minimum ${MIN_WORD_COUNT} required)</span>
-                <span class="freeTrialPill font-medium text-ink-600">3 free searches remaining</span>
+                <span class="freeTrialPill font-medium text-ink-600">1 free search remaining</span>
               </div>
             </div>
 
@@ -1214,6 +1285,8 @@
             </svg>
             <span id="replenishText-${turnId}">Creating unique names & checking domain extensions...</span>
           </div>
+
+          <div id="inlineUpgradeContainer-${turnId}" class="hidden pt-2"></div>
 
           <div id="loadMoreContainer-${turnId}" class="hidden pt-4 pb-2 border-t border-ink-200/80 text-center">
             <button type="button" onclick="handleTurnLoadMoreClick(${turnId})"
@@ -1296,13 +1369,26 @@
       runTurnGeneration(turnId, false);
     };
 
+    window.handleTurnRetryClick = function (turnId) {
+      const state = turnBlocks.get(turnId);
+      if (!state || state.isProcessing) return;
+      runTurnGeneration(turnId, state.results.length > 0);
+    };
+
     window.handleTurnLoadMoreClick = function (turnId) {
-      const isPro = localStorage.getItem(LS_PRO) === "true";
+      const state = turnBlocks.get(turnId);
+      if (!state || state.isProcessing) return;
+
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
 
-      if (!isPro) {
-        updateUpgradeModalHeader("Unlock Pro to load unlimited batches.");
-        openModal('upgradeModal');
+      if (!isPassActive) {
+        if (state.results.length < MAX_FREE_NAMES) {
+          runTurnGeneration(turnId, true);
+          return;
+        }
+        const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
+        if (loadMoreContainer) loadMoreContainer.classList.add('hidden');
+        renderInlineUpgradeCard(turnId);
         return;
       }
 
@@ -1333,15 +1419,19 @@
         return;
       }
 
-      // Immediately hide "Try an example" for the active mode (brand or product) and save seen status
       markExampleSeen(state.mode);
 
-      const isPro = localStorage.getItem(LS_PRO) === "true";
+      const schedule = getPassScheduleInfo();
       const userKey = unpackKey(localStorage.getItem(LS_PACKED_KEY) || "");
-      const savedLicense = localStorage.getItem(LS_LICENSE) || "";
-      const licenseStatus = localStorage.getItem(LS_LICENSE_STATUS);
+      const savedLicense = (localStorage.getItem(LS_LICENSE) || "").trim();
 
-      if (isPro) {
+      if (schedule.isExpired) {
+        if (licenseFeedback) licenseFeedback.classList.add('hidden');
+        await syncLocalLicenseState(null, true);
+        return;
+      }
+
+      if (schedule.isActive) {
         if (!userKey || !userKey.startsWith("gsk_")) {
           showErrorAlert("Pro mode requires your free Groq API key.");
           settingsModalSubtitle.textContent = "Please enter your free Groq API key to run unlimited Pro searches.";
@@ -1349,9 +1439,11 @@
           return;
         }
       } else {
+        const isPartialTopUp = isAppend && state.results.length > 0 && state.results.length < MAX_FREE_NAMES;
         const lockedUntil = parseInt(localStorage.getItem(LS_LIMIT_LOCKED) || "0", 10);
-        if (Date.now() < lockedUntil) {
-          updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used). Unlock Pro for unlimited access.`);
+        if (!isPartialTopUp && Date.now() < lockedUntil) {
+          if (licenseFeedback) licenseFeedback.classList.add('hidden');
+          updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
           openModal('upgradeModal');
           return;
         }
@@ -1371,9 +1463,15 @@
       const resultsList = document.getElementById(`resultsList-${turnId}`);
       const replenishBox = document.getElementById(`replenishBox-${turnId}`);
       const replenishText = document.getElementById(`replenishText-${turnId}`);
+      const inlineUpgradeContainer = document.getElementById(`inlineUpgradeContainer-${turnId}`);
       const loadMoreContainer = document.getElementById(`loadMoreContainer-${turnId}`);
       const loadMoreSpinner = document.getElementById(`loadMoreSpinner-${turnId}`);
       const loadMoreText = document.getElementById(`loadMoreText-${turnId}`);
+
+      if (inlineUpgradeContainer) {
+        inlineUpgradeContainer.classList.add('hidden');
+        inlineUpgradeContainer.innerHTML = "";
+      }
 
       if (!isAppend) {
         resultsList.innerHTML = "";
@@ -1383,6 +1481,7 @@
         loadMoreContainer.classList.add('hidden');
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } else {
+        resultsSection.classList.remove('hidden');
         loadMoreSpinner.classList.remove('hidden');
         loadMoreText.textContent = "Verifying more unique names...";
       }
@@ -1400,10 +1499,13 @@
       statusMessage.textContent = "Finding untaken names...";
       replenishBox.classList.add('hidden');
 
+      const targetForThisClick = schedule.isActive
+        ? MAX_PRO_NAMES
+        : Math.max(0, MAX_FREE_NAMES - state.results.length);
+
       let batchAdded = 0;
       let round = 1;
       let quotaConsumedForThisTurn = false;
-      const MAX_SEARCH_LOOPS = 5;
 
       try {
         const deviceId = await getDeviceId();
@@ -1414,15 +1516,14 @@
           "x-device-id": deviceId
         };
 
-        // Only attach Pro license and custom Groq API key when user has unlocked Pro
-        if (isPro && savedLicense && licenseStatus === "active") {
+        if (schedule.isActive && savedLicense) {
           headers["x-license-key"] = savedLicense;
           if (userKey && userKey.startsWith("gsk_")) {
             headers["x-groq-key"] = userKey;
           }
         }
 
-        while (batchAdded < MIN_REQUIRED_NAMES && round <= MAX_SEARCH_LOOPS) {
+        while (batchAdded < targetForThisClick && round <= MAX_SEARCH_LOOPS) {
           if (state.isAborted) break;
 
           replenishBox.classList.remove('hidden');
@@ -1441,28 +1542,42 @@
               excludeList: excludeList,
               isAppend: isInternalAppend,
               isReplenish: round > 1,
-              count: 12,
+              count: 10,
               deviceId: deviceId
             })
           });
 
           if (state.isAborted) break;
 
+          // Sync true Gumroad purchase timestamp from Worker response header
+          const serverStartedAt = res.headers.get("x-license-started-at");
+          if (serverStartedAt) {
+            localStorage.setItem(LS_LICENSE_STARTED_AT, serverStartedAt);
+          }
+
           if (res.status === 403) {
             const errData = await res.json().catch(() => ({}));
-            if (errData.expired || errData.isExpired) {
-              localStorage.setItem(LS_PRO, "false");
-              localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-              await applyFreeUI();
-              updateUpgradeModalHeader(errData.error || errData.message || "Your license code has expired. Please enter a renewed license code.");
-              openModal('upgradeModal');
-              throw new Error(errData.error || errData.message || "Your license has expired.");
+            if (errData.started_at) {
+              localStorage.setItem(LS_LICENSE_STARTED_AT, errData.started_at);
             }
 
-            const lockExpiry = Date.now() + (24 * 60 * 60 * 1000);
+            if (errData.expired || errData.isExpired || errData.invalidLicense) {
+              await syncLocalLicenseState();
+              const updatedSchedule = getPassScheduleInfo();
+              const msg = updatedSchedule.isExpired
+                ? getExpiredLicenseMessage(updatedSchedule.expiryLabel)
+                : (errData.error || errData.message || "Invalid or inactive license key.");
+              if (licenseFeedback) licenseFeedback.classList.add('hidden');
+              updateUpgradeModalHeader(msg);
+              openModal('upgradeModal');
+              throw new Error(msg);
+            }
+
+            const lockExpiry = Date.now() + ONE_DAY_MS;
             localStorage.setItem(LS_LIMIT_LOCKED, lockExpiry.toString());
-            syncBackendQuota(0);
-            updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used). Unlock Pro for unlimited access.`);
+            syncLocalLicenseState(0);
+            if (licenseFeedback) licenseFeedback.classList.add('hidden');
+            updateUpgradeModalHeader(`Free trial limit reached (${MAX_FREE_SEARCHES_TOTAL}/${MAX_FREE_SEARCHES_TOTAL} searches used).`);
             openModal('upgradeModal');
             throw new Error("Free trial limit reached. Unlock Pro for unlimited access.");
           }
@@ -1472,21 +1587,61 @@
             const errMsg = errData.error || errData.message || `Server error ${res.status}`;
             const lowerErr = errMsg.toLowerCase();
 
-            // ONLY prompt for custom Groq API key if user is in Pro mode
-            if (isPro && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("unauthorized") || lowerErr.includes("invalid_api_key"))) {
-              localStorage.removeItem(LS_PACKED_KEY);
-              if (groqKeyInput) groqKeyInput.value = "";
-              updateGroqKeyUI();
-              updateAllQuotaPills();
+            if (schedule.isActive) {
+              const isDailyLimit =
+                lowerErr.includes("per day") ||
+                lowerErr.includes("tokens per day") ||
+                lowerErr.includes("requests per day") ||
+                lowerErr.includes("daily") ||
+                /\b(tpd|rpd)\b/.test(lowerErr);
 
-              settingsModalSubtitle.textContent = "Your Groq API key is expired or invalid. Please paste a valid key below.";
-              openModal('settingsModal');
-              throw new Error("Your Groq API key is invalid or expired. Please update it.");
-            }
+              const isMinuteLimit =
+                lowerErr.includes("per minute") ||
+                lowerErr.includes("tokens per minute") ||
+                lowerErr.includes("requests per minute") ||
+                /\b(tpm|rpm)\b/.test(lowerErr);
 
-            // For Free Trial users, never expose or ask for a Groq API key
-            if (!isPro && (res.status === 401 || lowerErr.includes("api key") || lowerErr.includes("groq") || lowerErr.includes("invalid_api_key"))) {
-              throw new Error("Naming service is temporarily busy. Please try again in a moment.");
+              const isInvalidKey =
+                res.status === 401 ||
+                lowerErr.includes("invalid_api_key") ||
+                lowerErr.includes("incorrect api key") ||
+                lowerErr.includes("unauthorized");
+
+              // 1. Daily limit reached -> open Settings so they can swap keys (keep current key)
+              if (res.status === 429 && isDailyLimit) {
+                const msg = "Your Groq API key's daily limit has been reached. You can switch to a different Groq API key in Settings to continue.";
+                settingsModalSubtitle.textContent = msg;
+                openModal('settingsModal');
+                throw new Error(msg);
+              }
+
+              // 2. Per-minute burst limit -> keep key, don't open Settings, tell them to pause briefly
+              if (res.status === 429 && (isMinuteLimit || !isDailyLimit)) {
+                throw new Error("You're searching a little too fast for your Groq API key. Please wait 30–60 seconds and try again.");
+              }
+
+              // 3. Invalid or revoked key -> clear key & open Settings
+              if (isInvalidKey) {
+                localStorage.removeItem(LS_PACKED_KEY);
+                if (groqKeyInput) groqKeyInput.value = "";
+                updateGroqKeyUI();
+                updateAllQuotaPills();
+
+                const msg = "Your Groq API key looks invalid or expired. Please paste a working key in Settings to continue.";
+                settingsModalSubtitle.textContent = msg;
+                openModal('settingsModal');
+                throw new Error(msg);
+              }
+
+              // 4. Groq service temporarily down / overloaded (5xx)
+              if (res.status >= 500) {
+                throw new Error("The naming engine is temporarily busy. Please try again in a moment.");
+              }
+            } else {
+              // Free trial users never see Groq/API-key details
+              if (res.status === 429 || res.status === 401 || res.status >= 500 || lowerErr.includes("api key") || lowerErr.includes("groq")) {
+                throw new Error("The naming service is temporarily busy. Please try again in a moment.");
+              }
             }
 
             throw new Error(errMsg);
@@ -1501,7 +1656,7 @@
           }
 
           for (const item of candidates) {
-            if (state.isAborted || batchAdded >= MAX_TARGET_NAMES) break;
+            if (state.isAborted || batchAdded >= targetForThisClick) break;
 
             const cleanName = item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
             if (!cleanName || state.evaluatedNames.has(cleanName)) continue;
@@ -1523,12 +1678,12 @@
               renderCardIntoTurn(entry, resultsList);
               batchAdded++;
 
-              if (!isPro && !quotaConsumedForThisTurn) {
+              if (!schedule.isActive && !quotaConsumedForThisTurn && state.results.length >= MAX_FREE_NAMES) {
                 quotaConsumedForThisTurn = true;
                 consumeFreeQuotaInBackground(deviceId);
               }
 
-              if (batchAdded >= MAX_TARGET_NAMES) break;
+              if (batchAdded >= targetForThisClick) break;
             }
           }
 
@@ -1538,11 +1693,24 @@
         replenishBox.classList.add('hidden');
 
         if (state.results.length === 0 && !state.isAborted) {
-          resultsList.innerHTML = `<div class="p-6 text-center text-sm text-ink-500 bg-white border border-dashed border-ink-200 rounded-2xl">No untaken names found in this batch. Please refine your brief or retry.</div>`;
+          resultsList.innerHTML = `
+            <div class="p-7 sm:p-8 text-center bg-white border border-dashed border-ink-200 rounded-2xl space-y-4">
+              <p class="text-base sm:text-lg font-medium text-ink-700 leading-relaxed max-w-md mx-auto">
+                Every name we brainstormed this round was already taken. Try again.
+              </p>
+              <button type="button" onclick="handleTurnRetryClick(${turnId})"
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-700 text-sm sm:text-base font-semibold transition active:scale-95">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Retry</span>
+              </button>
+            </div>`;
+          loadMoreContainer.classList.add('hidden');
         } else if (state.results.length > 0) {
           loadMoreContainer.classList.remove('hidden');
 
-          if (!state.hasGeneratedOnce) {
+          if (!state.hasGeneratedOnce && (schedule.isActive || state.results.length >= MAX_FREE_NAMES)) {
             state.hasGeneratedOnce = true;
             appendNewSearchTurn();
           }
@@ -1573,7 +1741,7 @@
         state.isProcessing = false;
         state.abortController = null;
 
-        syncBackendQuota();
+        syncLocalLicenseState(quotaConsumedForThisTurn ? 0 : null);
       }
     }
 
@@ -1581,7 +1749,8 @@
       const card = document.createElement('div');
       card.className = "bg-white border border-ink-200 rounded-2xl p-5 sm:p-7 transition hover:border-teal-300 shadow-sm space-y-4";
 
-      const domainSearchUrl = `https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(item.cleanName + '.com')}`;
+      const cleanName = item.cleanName || item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const domainSearchUrl = `https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(cleanName + '.com')}`;
       const googleSearchUrl = `https://www.google.com/search?q=allintitle:%22${encodeURIComponent(item.name)}%22`;
 
       let cleanDesc = (item.meaning || item.rationale || "Artisanal coined name crafted for memorable acoustic rhythm and category recall.")
@@ -1662,12 +1831,12 @@
       const eyeHide = document.getElementById('eyeIconHide');
       if (!input) return;
 
-      if (input.type === 'password') {
-        input.type = 'text';
+      if (input.classList.contains('masked-key-input')) {
+        input.classList.remove('masked-key-input');
         if (eyeShow) eyeShow.classList.add('hidden');
         if (eyeHide) eyeHide.classList.remove('hidden');
       } else {
-        input.type = 'password';
+        input.classList.add('masked-key-input');
         if (eyeShow) eyeShow.classList.remove('hidden');
         if (eyeHide) eyeHide.classList.add('hidden');
       }
@@ -1675,17 +1844,20 @@
 
     function syncLicenseInputUI() {
       const savedLicense = localStorage.getItem(LS_LICENSE) || "";
-      const isPro = localStorage.getItem(LS_PRO) === "true";
-      const licenseInput = document.getElementById('licenseInput');
-      const licenseFeedback = document.getElementById('licenseFeedback');
-      
+      const schedule = getPassScheduleInfo();
+
       if (licenseInput && savedLicense) {
         licenseInput.value = savedLicense;
       }
-      if (licenseFeedback && isPro && savedLicense) {
-        licenseFeedback.className = "text-xs mt-2 text-teal-700 font-semibold";
-        licenseFeedback.textContent = "License active and verified.";
-        licenseFeedback.classList.remove('hidden');
+
+      if (licenseFeedback) {
+        if (schedule.isActive && savedLicense) {
+          licenseFeedback.className = "text-xs mt-2 text-teal-700 font-semibold";
+          licenseFeedback.textContent = "License active and verified.";
+          licenseFeedback.classList.remove('hidden');
+        } else {
+          licenseFeedback.classList.add('hidden');
+        }
       }
       syncActivateButtonState();
     }
@@ -1701,39 +1873,20 @@
       licenseFeedback.textContent = "Verifying license...";
       licenseFeedback.classList.remove('hidden');
 
-      const now = Date.now();
-
-      // Determine initial license type (KV code vs Gumroad)
-      const cleanKeyUpper = key.toUpperCase();
-      const initialType = isLifetimePrefix(cleanKeyUpper) ? "lifetimedeal" : "gumroad";
-
       try {
         const res = await fetch(`${BACKEND_URL}/api/verify-license`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            license_key: key,
-            license_type: initialType
-          })
+          body: JSON.stringify({ license_key: key })
         });
 
         const data = await res.json().catch(() => ({}));
 
         if (res.ok && data.success) {
-          const activeType = data.license_type || initialType;
-          const planKind = resolvePlanLabel(data.plan, activeType, data.duration_days);
+          const startedAtIso = data.started_at || new Date().toISOString();
 
-          localStorage.setItem(LS_PRO, "true");
           localStorage.setItem(LS_LICENSE, key);
-          localStorage.setItem(LS_LICENSE_TYPE, activeType);
-          localStorage.setItem(LS_LICENSE_PLAN, planKind);
-          localStorage.setItem(LS_LICENSE_STATUS, "active");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
-          if (data.started_at) {
-            localStorage.setItem(LS_LICENSE_STARTED_AT, data.started_at);
-          } else {
-            localStorage.removeItem(LS_LICENSE_STARTED_AT);
-          }
+          localStorage.setItem(LS_LICENSE_STARTED_AT, startedAtIso);
           if (data.duration_days) {
             localStorage.setItem(LS_LICENSE_DURATION_DAYS, String(data.duration_days));
           } else {
@@ -1741,8 +1894,14 @@
           }
           localStorage.removeItem(LS_LIMIT_LOCKED);
 
+          const planKind = data.duration_days === 365
+            ? "annual"
+            : data.duration_days === 30
+              ? "monthly"
+              : "lifetime";
+
           licenseFeedback.className = "text-xs mt-2 text-teal-700 font-semibold";
-          licenseFeedback.textContent = `License activated successfully! (${data.plan || activeType} active)`;
+          licenseFeedback.textContent = `License activated successfully! (${data.plan || "Pro"} active)`;
 
           applyProUI();
           showPlanActivatedBanner(planKind);
@@ -1756,14 +1915,24 @@
             }
           }, 900);
         } else {
-          localStorage.setItem(LS_PRO, "false");
           localStorage.setItem(LS_LICENSE, key);
-          localStorage.setItem(LS_LICENSE_STATUS, "invalid");
-          localStorage.setItem(LS_LICENSE_TIMESTAMP, now.toString());
+          if (data.started_at) {
+            localStorage.setItem(LS_LICENSE_STARTED_AT, data.started_at);
+          } else {
+            localStorage.removeItem(LS_LICENSE_STARTED_AT);
+          }
 
-          licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
-          licenseFeedback.textContent = data.error || data.message || "Invalid or inactive license key.";
-          applyFreeUI();
+          await applyFreeUI();
+
+          const updatedSchedule = getPassScheduleInfo();
+          if (updatedSchedule.isExpired) {
+            licenseFeedback.classList.add('hidden');
+            updateUpgradeModalHeader(getExpiredLicenseMessage(updatedSchedule.expiryLabel));
+          } else {
+            licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
+            licenseFeedback.textContent = data.error || data.message || "Invalid or inactive license key.";
+            licenseFeedback.classList.remove('hidden');
+          }
         }
       } catch (err) {
         licenseFeedback.className = "text-xs mt-2 text-rose-600 font-semibold";
@@ -1784,7 +1953,7 @@
       localStorage.setItem(LS_PACKED_KEY, packKey(key));
       updateGroqKeyUI();
       updateAllQuotaPills();
-      syncBackendQuota();
+      syncLocalLicenseState();
       showToast("Groq key saved successfully!");
       closeModal('settingsModal');
     };
@@ -1794,7 +1963,7 @@
       if (groqKeyInput) groqKeyInput.value = "";
       updateGroqKeyUI();
       updateAllQuotaPills();
-      syncBackendQuota();
+      syncLocalLicenseState();
       showToast("Key removed");
       closeModal('settingsModal');
     };
@@ -1858,25 +2027,32 @@
       }, 2400);
     }
 
-    function init() {
+    async function init() {
       handleUrlActivationParams();
-      syncBackendQuota();
-      syncLicenseInputUI();
-
       appendNewSearchTurn();
+
+      await syncLocalLicenseState();
+      syncLicenseInputUI();
 
       if (licenseInput) {
         licenseInput.addEventListener('input', syncActivateButtonState);
       }
 
       openUpgradeBtn.addEventListener('click', () => {
-        updateUpgradeModalHeader();
+        const schedule = getPassScheduleInfo();
+        const notice = schedule.isExpired
+          ? getExpiredLicenseMessage(schedule.expiryLabel)
+          : null;
+        if (licenseFeedback && !schedule.isActive) {
+          licenseFeedback.classList.add('hidden');
+        }
+        updateUpgradeModalHeader(notice);
         syncLicenseInputUI();
         openModal('upgradeModal');
       });
 
       openSettingsBtn.addEventListener('click', () => {
-        if (localStorage.getItem(LS_PRO) !== "true") return;
+        if (!isPassActive) return;
         settingsModalSubtitle.textContent = "Run unlimited fast naming searches (14,400 free requests/day with zero queueing).";
         openModal('settingsModal');
       });
@@ -1889,8 +2065,7 @@
     }
 
     window.openModal = function (id) {
-      // Guard: Never open Groq API Key modal for non-Pro users
-      if (id === 'settingsModal' && localStorage.getItem(LS_PRO) !== "true") {
+      if (id === 'settingsModal' && !isPassActive) {
         return;
       }
       const modal = document.getElementById(id);
